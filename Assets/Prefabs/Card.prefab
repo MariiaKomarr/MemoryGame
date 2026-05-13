@@ -150,6 +150,7 @@ GameObject:
   - component: {fileID: 3537479746924273708}
   - component: {fileID: 6428259135344493285}
   - component: {fileID: 6602271306207286640}
+  - component: {fileID: 9053433513659735809}
   m_Layer: 5
   m_Name: Card
   m_TagString: Untagged
@@ -198,7 +199,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.8191371, g: 0.4433962, b: 1, a: 1}
+  m_Color: {r: 0.6156863, g: 0.23921569, b: 0.63529414, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -271,6 +272,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8257defd1c6fe24ebfdfc74c20cba27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardController
-  cardId: 0
+  cardValue: 
   button: {fileID: 6428259135344493285}
   cardText: {fileID: 8131962441439995642}
+--- !u!114 &9053433513659735809
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5163729959530636460}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0.97735846, g: 0.96444994, b: 0.96444994, a: 0.5}
+  m_EffectDistance: {x: 5, y: -5}
+  m_UseGraphicAlpha: 0

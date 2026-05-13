@@ -1,10 +1,11 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class CardController : MonoBehaviour
 {
-    public int cardId;
+    public string cardValue;
 
     public Button button;
     public TMP_Text cardText;
@@ -14,9 +15,9 @@ public class CardController : MonoBehaviour
 
     private MemoryGameManager gameManager;
 
-    public void Init(int id, MemoryGameManager manager)
+    public void Init(string value, MemoryGameManager manager)
     {
-        cardId = id;
+        cardValue = value;
         gameManager = manager;
 
         CloseCard();
@@ -36,7 +37,8 @@ public class CardController : MonoBehaviour
     public void OpenCard()
     {
         isOpen = true;
-        cardText.text = cardId.ToString();
+        cardText.text = cardValue;
+        StartCoroutine(PopAnimation());
     }
 
     public void CloseCard()
@@ -49,7 +51,15 @@ public class CardController : MonoBehaviour
     {
         isMatched = true;
         isOpen = true;
-        cardText.text = cardId.ToString();
+        cardText.text = cardValue;
         button.interactable = false;
+        StartCoroutine(PopAnimation());
+    }
+
+    private IEnumerator PopAnimation()
+    {
+        transform.localScale = Vector3.one * 1.15f;
+        yield return new WaitForSeconds(0.1f);
+        transform.localScale = Vector3.one;
     }
 }

@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -13,10 +13,13 @@ public class MemoryGameManager : MonoBehaviour
     [Header("UI")]
     public TMP_Text timerText;
     public TMP_Text resultText;
+    public GameObject resultPanel;
     public GameObject restartButton;
 
     [Header("Game Settings")]
     public float gameTime = 60f;
+
+    private string[] cardValues = { "A", "B", "C", "D", "E", "F", "G", "H" };
 
     private float currentTime;
     private bool gameEnded = false;
@@ -33,8 +36,7 @@ public class MemoryGameManager : MonoBehaviour
     {
         currentTime = gameTime;
 
-        resultText.gameObject.SetActive(false);
-        restartButton.SetActive(false);
+        resultPanel.SetActive(false);
 
         CreateCards();
     }
@@ -57,31 +59,31 @@ public class MemoryGameManager : MonoBehaviour
 
     private void CreateCards()
     {
-        List<int> ids = new List<int>();
+        List<string> values = new List<string>();
 
-        for (int i = 1; i <= totalPairs; i++)
+        for (int i = 0; i < cardValues.Length; i++)
         {
-            ids.Add(i);
-            ids.Add(i);
+            values.Add(cardValues[i]);
+            values.Add(cardValues[i]);
         }
 
-        Shuffle(ids);
+        Shuffle(values);
 
-        for (int i = 0; i < ids.Count; i++)
+        for (int i = 0; i < values.Count; i++)
         {
             GameObject cardObject = Instantiate(cardPrefab, cardsPanel);
             CardController card = cardObject.GetComponent<CardController>();
-            card.Init(ids[i], this);
+            card.Init(values[i], this);
         }
     }
 
-    private void Shuffle(List<int> list)
+    private void Shuffle(List<string> list)
     {
         for (int i = 0; i < list.Count; i++)
         {
             int randomIndex = Random.Range(i, list.Count);
 
-            int temp = list[i];
+            string temp = list[i];
             list[i] = list[randomIndex];
             list[randomIndex] = temp;
         }
@@ -110,7 +112,7 @@ public class MemoryGameManager : MonoBehaviour
 
         yield return new WaitForSeconds(0.7f);
 
-        if (firstCard.cardId == secondCard.cardId)
+        if (firstCard.cardValue == secondCard.cardValue)
         {
             firstCard.SetMatched();
             secondCard.SetMatched();
@@ -137,17 +139,19 @@ public class MemoryGameManager : MonoBehaviour
     private void WinGame()
     {
         gameEnded = true;
-        resultText.text = "You Win!";
-        resultText.gameObject.SetActive(true);
-        restartButton.SetActive(true);
+        resultText.text = "YOU WIN!";
+        resultText.color = new Color32(80, 255, 80, 255);
+
+        resultPanel.SetActive(true);
     }
 
     private void LoseGame()
     {
         gameEnded = true;
-        resultText.text = "Time is over!";
-        resultText.gameObject.SetActive(true);
-        restartButton.SetActive(true);
+        resultText.text = "TIME IS OVER!";
+        resultText.color = new Color32(255, 70, 70, 255);
+
+        resultPanel.SetActive(true);
     }
 
     public void RestartGame()
